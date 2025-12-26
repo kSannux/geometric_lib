@@ -1,0 +1,31 @@
+name: CI Unit Tests
+
+on:
+  push:
+    branches:
+      - main
+      - master
+      - new_features_501833
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Upgrade pip
+        run: python -m pip install --upgrade pip
+
+      - name: Run unit tests
+        run: python -m unittest discover
